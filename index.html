@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishal B Ambhore | Digital Business Card</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #1e3c72;
+            --secondary-blue: #2a5298;
+            --whatsapp-green: #25D366;
+            --linkedin-blue: #0077B5;
+            --glass-white: rgba(255, 255, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            /* Professional Dark Gradient Background */
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card-container {
+            width: 100%;
+            max-width: 380px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glass-card {
+            background: var(--glass-white);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px 25px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .avatar {
+            width: 90px;
+            height: 90px;
+            background: white;
+            color: var(--primary-blue);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        h1 { font-size: 1.5rem; margin-bottom: 5px; }
+        .title { font-weight: 600; font-size: 1.1rem; color: #ffeb3b; }
+        .subtitle { font-size: 0.95rem; margin-bottom: 25px; opacity: 0.9; }
+
+        .info-box {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .info-item:last-child { margin-bottom: 0; }
+        
+        /* Contact Link Styles */
+        .info-item a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            transition: color 0.2s;
+        }
+
+        .info-item a:hover {
+            color: #ffeb3b;
+        }
+
+        .info-item i { width: 35px; font-size: 1.2rem; color: #fff; }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 15px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .save-btn { background-color: #ffffff; color: var(--primary-blue); }
+        .whatsapp-btn { background-color: var(--whatsapp-green); color: white; }
+        .linkedin-btn { background-color: var(--linkedin-blue); color: white; }
+
+        /* Responsive scaling for very small screens */
+        @media (max-width: 350px) {
+            .glass-card { padding: 30px 15px; }
+            h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="glass-card">
+            <div class="profile-header">
+                <div class="avatar">VA</div>
+                <h1>Vishal B Ambhore</h1>
+                <p class="title">Associate Dean</p>
+                <p class="subtitle">Alumni & Outreach</p>
+            </div>
+
+            <div class="info-box">
+                <div class="info-item">
+                    <a href="tel:+919860100353">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+91 9860100353</span>
+                    </a>
+                </div>
+
+                <div class="info-item">
+                    <a href="mailto:vishal.ambhore@vit.edu">
+                        <i class="fas fa-envelope"></i>
+                        <span>vishal.ambhore@vit.edu</span>
+                    </a>
+                </div>
+
+                <div class="info-item">
+                    <a href="https://maps.google.com/?q=VIT+Pune" target="_blank">
+                        <i class="fas fa-university"></i>
+                        <span>VIT, Pune</span>
+                    </a>
+                </div>
+
+                <div class="info-item">
+                    <a href="http://www.vit.edu" target="_blank">
+                        <i class="fas fa-globe"></i>
+                        <span>www.vit.edu</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn save-btn" onclick="saveContact()">
+                    <i class="fas fa-user-plus"></i> Save Contact
+                </button>
+
+                <a href="https://wa.me/919860100353" class="btn whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+
+                <a href="https://www.linkedin.com/in/vishal-ambhore-40671299/" class="btn linkedin-btn" target="_blank">
+                    <i class="fab fa-linkedin-in"></i> Connect on LinkedIn
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to create and download a Contact File (vCard)
+        function saveContact() {
+            const vcardData = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                "FN:Vishal B Ambhore",
+                "ORG:Vishwakarma Institute of Technology (VIT) Pune",
+                "TITLE:Associate Dean Alumni & Outreach",
+                "TEL;TYPE=CELL:+919860100353",
+                "EMAIL:vishal.ambhore@vit.edu",
+                "URL:https://www.vit.edu",
+                "ADR;TYPE=WORK:;;Pune;Maharashtra;;India",
+                "END:VCARD"
+            ].join("\n");
+
+            const blob = new Blob([vcardData], { type: "text/vcard" });
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.setAttribute("download", "Vishal_Ambhore.vcf");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Helpful alert for phone users
+            alert("Contact card downloaded. Open it to save to your contacts.");
+        }
+    </script>
+
+</body>
+</html>
